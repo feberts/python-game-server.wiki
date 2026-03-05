@@ -1,0 +1,3 @@
+Welcome to the python-game-server wiki!
+
+More coming soon ...
