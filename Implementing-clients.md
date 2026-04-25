@@ -79,7 +79,7 @@ Other key-value-pairs depend on the specific game.
 
 ## Example
 
-This is a simplified example using the API functions described above. The example show a typical game loop.
+This is a simplified example using the API functions described above. The example shows a typical game loop.
 
 ```py
 from game_server_api import GameServerAPI, IllegalMove
