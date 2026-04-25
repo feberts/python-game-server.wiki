@@ -4,7 +4,7 @@ This page guides you through the setup and describes how to run the server as a 
 
 All configuration is done in this file: `server/config.py`
 
-### Basic
+### Required
 
 - `ip`: Enter an IP address or a domain name here. To bind the listening socket to all interfaces (`INADDR_ANY`), assign an empty string.
 - `port`: Just an ordinary port number.
