@@ -3,13 +3,12 @@ Module `game_server_api` provides an API for communicating with the server. It a
 - start or join a game session
 - submit moves
 - retrieve the game state
-- passively observe another player
 - restart a game within the current session
 - enable TLS
 
 ## \_\_init\_\_
 
-`GameServerAPI.__init__(server, port, game, session='auto', players=None, name='')`
+`GameServerAPI.__init__(server, port, game, session='auto', players=None)`
 
 Information needed in order to connect to the server and to start or
 join a game session is passed to this constructor. Parameter **game**
@@ -27,18 +26,12 @@ argument is omitted, the join function will only try to join an existing
 session but never start a new one. The argument is ignored when an
 existing session can be joined.
 
-The optional parameter **name** makes it possible for other clients to
-passively observe your playing by joining a game using the observe
-function. They will receive the same data calling the state function as
-you do.
-
 **Parameters**\
 `server` (str): IP or hostname\
 `port` (int): port number\
 `game` (str): name of the game\
 `session` (str): name of the game session (optional), 'auto' for auto-join (default)\
 `players` (int): total number of players (optional)\
-`name` (str): player name (optional)
 
 **Raises**\
 `AssertionError` for invalid arguments
@@ -133,27 +126,6 @@ game state (dict)
 
 **Raises**\
 `GameServerError` in case the state could not be retrieved
-
-## observe
-
-`GameServerAPI.observe()`
-
-Observe another player.
-
-This function lets one client observe another client. The **name of the
-player** to be observed must be passed to the constructor. You will then
-receive the same data calling the state function as that player does.
-This function will return the player ID of the observed player.
-
-This function can only be called, after the specified game session has
-already been started. The observer mode is not available for auto-join
-sessions.
-
-**Returns**\
-ID of the observed player (int)
-
-**Raises**\
-`GameServerError` in case the session could not be joined as observer
 
 ## restart
 

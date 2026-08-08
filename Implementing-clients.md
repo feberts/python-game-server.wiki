@@ -108,22 +108,6 @@ while not state['gameover']: # game loop
 # end of game
 ```
 
-## Observing a player
-
-To observe another player, both the observing and the observed players must pass the same name to the constructor:
-
-```py
-game = GameServerAPI(..., name='alice')
-```
-
-The observed player calls the join function as usual, whereas the observer has to call `observe()`:
-
-```py
-observed_id = game.observe()
-```
-
-The observed player's ID is returned. This function can only be called, after the specified game session has already been started. An observer cannot perform moves, and the observer mode is not available for auto-join sessions.
-
 ## Restarting games
 
 Games can be restarted by calling function `restart()`. There is no need to rejoin the session, and all players will keep their IDs. The server ensures that all clients will receive the state of the previous game a last time before receiving the new game's state. This way they will not miss the end/outcome of the previous game.
