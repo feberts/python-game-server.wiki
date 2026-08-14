@@ -30,7 +30,7 @@ A self-signed certificate can be generated for testing and development purposes:
 
 Replace `localhost` with the name of your server.
 
-The client must also enable TLS by calling function `GameServerAPI.enable_tls(cert='')`. Calling this function enables TLS encryption. By providing the certificate, identity verification of the server is performed in addition to encryption.
+The client must also enable TLS by calling function `GameServerAPI.enable_tls()`. Calling this function enables TLS encryption. By passing the certificate, identity verification of the server is performed in addition to encryption.
 
 ## Systemd
 

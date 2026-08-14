@@ -31,7 +31,7 @@ existing session can be joined.
 `port` (int): port number\
 `game` (str): name of the game\
 `session` (str): name of the game session (optional), 'auto' for auto-join (default)\
-`players` (int): total number of players (optional)\
+`players` (int): total number of players (optional)
 
 **Raises**\
 `AssertionError` for invalid arguments
