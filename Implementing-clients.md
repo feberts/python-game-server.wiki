@@ -31,9 +31,7 @@ Now, calling `join()` will first try to join an existing session. If no session 
 If you want to play against your peers, you can agree on a **session token**:
 
 ```py
-game = GameServerAPI(server='127.0.0.1', port=4711,
-                     game='TicTacToe', session='mygame',
-                     players=2)
+game = GameServerAPI(server='127.0.0.1', port=4711, game='TicTacToe', players=2, session='mygame')
 ```
 
 Every client using this token, will join this specific session. The number of players is still optional for joining a session, but required to start a new one.
