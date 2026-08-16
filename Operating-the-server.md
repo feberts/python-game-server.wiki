@@ -15,7 +15,8 @@ After specifying IP and port, the server is ready to be run in a network.
 
 - `game_timeout` (seconds): A timeout for inactive game sessions and for starting sessions. After the specified time has passed without any activity, the session is terminated. The timeout also applies to sessions that have not yet started and are still waiting for clients to join.
 - `log_*`: These entries control the amount of logging. Logging server errors (`log_server_errors`) is recommended.
-- `request_size_max` (bytes): This option limits the amount of data a client can send in a single request. The connection is closed, if the limit is exceeded. Pick a higher value if required by a new game.\
+- `request_size_max` (bytes): This option limits the amount of data a client can send in a single request. The connection is closed, if the limit is exceeded. Pick a higher value if required by a new game.
+
   According to the [docs](https://docs.python.org/3/library/json.html): *A malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is recommended.*
 - `tls_cert`, `tls_key`: Certificate and private key for TLS. The certificate must be in PEM format. Enabled TLS is indicated by a log message on server startup. Clients must also enable TLS to be able to connect.
 
@@ -36,7 +37,7 @@ The client must also enable TLS by calling function `GameServerAPI.enable_tls()`
 
 An easy and reliable way of operating the server is to run it as a systemd service. You can use the provided unit file (`gameserver.service`). Copy it to `/etc/systemd/system/`. Then edit entries `ExecStart=` and `BindReadOnlyPaths=` depending on where you cloned the repository. Make sure that the server program is executable.
 
-You can create an *unprivileged* user to run the service. Make sure to update `User=` and `Group=` accordingly.
+You should create an *unprivileged* user to run the service. Make sure to update `User=` and `Group=` accordingly.
 
 Then reload the daemon and enable the service:
 

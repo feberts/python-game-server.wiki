@@ -48,7 +48,8 @@ In the below example, an integer is passed as the value to the key *position*. T
 
 ```py
 try:
-    game.move(position=7)
+    pos = int(input('Your turn: '))
+    game.move(position=pos)
 except IllegalMove as e:
     print(e)
 ```
@@ -63,13 +64,13 @@ The state is retrieved with function `state()`. It returns a dictionary:
 state = game.state()
 ```
 
-This function will block until the game state actually changes. Only then will the server respond with the updated state. To avoid deadlocks, the function never blocks in certain situations. This way, the game state is always available when needed.
+This function will block until the game state actually changes. To avoid deadlocks, the function never blocks in certain situations. This way, the game state is always available when needed.
 
 The dictionary will always at least contain these two keys:
 
 ```py
-game_status = state['gameover']
 current_player = state['current']
+game_status = state['gameover']
 ```
 
 - `'current'`: a list of player IDs, indicating whose player's turn it is
@@ -90,22 +91,21 @@ game = GameServerAPI(server='127.0.0.1', port=4711,
 my_id = game.join()
 state = game.state()
 
-while not state['gameover']: # game loop
-    # print game board here
+while not state['gameover']:
+    board = state['board']
+    # print game board here ...
 
-    if my_id in state['current']: # my turn
-        pos = None # read user input here
+    if my_id in state['current']:
+        pos = int(input('Your turn: '))
 
         try:
             game.move(position=pos)
         except IllegalMove as e:
-            # something went wrong
+            # something went wrong ...
     else:
-        # opponent's turn
+        # opponent's turn ...
 
     state = game.state()
-
-# end of game
 ```
 
 ## Restarting games
