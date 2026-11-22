@@ -1,8 +1,8 @@
-The diagram below illustrates how all the components interact. Each component is implemented in a separate module.
+The diagram below illustrates how the components interact. Each component is implemented in a separate module.
 
 ![Server and framework architecture](images/architecture.svg)
 
-The API loosely follows the REST approach. TCP is used to connect to the server. The server handles each connection in a separate thread and passes the request to the framework. The corresponding handler then processes the request and eventually hands it to the specific game session and game class.
+TCP is used to connect to the server. The server handles each connection in a separate thread and passes the request to the framework. The corresponding handler then processes the request and eventually hands it to the specific game session and game class. The API loosely follows the REST approach.
 
 ## Abstraction
 

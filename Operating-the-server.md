@@ -2,7 +2,7 @@ This page guides you through the setup and describes how to run the server as a 
 
 ## Configuration
 
-All configuration is done in this file: `server/config.py`
+All configuration is done in the config file: `server/config.py`
 
 ### Required
 
@@ -13,7 +13,7 @@ After specifying IP and port, the server is ready to be run in a network.
 
 ### Optional
 
-- `game_timeout` (seconds): A timeout for inactive game sessions and for starting sessions. After the specified time has passed without any activity, the session is terminated. The timeout also applies to sessions that have not yet started and are still waiting for clients to join.
+- `game_timeout` (seconds): A timeout for inactive game sessions. After the specified time has passed without any activity, the session is terminated. The timeout also applies to sessions that have not yet started and are still waiting for clients to join.
 - `log_*`: These entries control the amount of logging. Logging server errors (`log_server_errors`) is recommended.
 - `request_size_max` (bytes): This option limits the amount of data a client can send in a single request. The connection is closed, if the limit is exceeded. Pick a higher value if required by a new game.
 
@@ -31,7 +31,7 @@ A self-signed certificate can be generated for testing and development purposes:
 
 Replace `localhost` with the name of your server.
 
-The client must also enable TLS by calling function `GameServerAPI.enable_tls()`. Calling this function enables TLS encryption. By passing the certificate, identity verification of the server is performed in addition to encryption.
+The client must also enable TLS by calling function `GameServerAPI.enable_tls()`. Calling this function enables TLS encryption. By providing a certificate, identity verification of the server is performed in addition to encryption.
 
 ## Systemd
 

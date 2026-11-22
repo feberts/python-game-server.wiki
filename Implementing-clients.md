@@ -20,7 +20,7 @@ The function blocks until enough players have joined the session. On success, th
 
 If no game session exists that can be joined, a `GameServerError` exception will be raised. This happens when all sessions are fully occupied or when no session exists at all. A new and empty session will **not** be created.
 
-To start a **new session**, the number of players must be passed to the constructor.
+To start a **new session**, the number of players must be passed to the constructor:
 
 ```py
 game = GameServerAPI(server='127.0.0.1', port=4711, game='TicTacToe', players=2)
@@ -83,8 +83,13 @@ This is a simplified example using the API functions described above. The exampl
 ```py
 from game_server_api import GameServerAPI, IllegalMove
 
-game = GameServerAPI(server='127.0.0.1', port=4711,
-                     game='TicTacToe', session='mygame', players=2)
+game = GameServerAPI(
+    server='127.0.0.1',
+    port=4711,
+    game='TicTacToe',
+    session='mygame', # pass 'auto' for automatic matchmaking (default)
+    players=2
+)
 
 my_id = game.join()
 state = game.state()
@@ -95,9 +100,8 @@ while not state['gameover']:
 
     if my_id in state['current']:
         pos = int(input('Your turn: '))
-
         try:
-            game.move(position=pos)
+            game.move(position=pos) # **kwargs
         except IllegalMove as e:
             # something went wrong ...
     else:
