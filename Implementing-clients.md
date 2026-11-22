@@ -101,7 +101,7 @@ while not state['gameover']:
     if my_id in state['current']:
         pos = int(input('Your turn: '))
         try:
-            game.move(position=pos) # **kwargs
+            game.move(position=pos)
         except IllegalMove as e:
             # something went wrong ...
     else:

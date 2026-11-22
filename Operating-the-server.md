@@ -17,7 +17,7 @@ After specifying IP and port, the server is ready to be run in a network.
 - `log_*`: These entries control the amount of logging. Logging server errors (`log_server_errors`) is recommended.
 - `request_size_max` (bytes): This option limits the amount of data a client can send in a single request. The connection is closed, if the limit is exceeded. Pick a higher value if required by a new game.
 
-  According to the [docs](https://docs.python.org/3/library/json.html): *A malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is recommended.*
+  According to the [docs](https://docs.python.org/3/library/json.html), *a malicious JSON string may cause the decoder to consume considerable CPU and memory resources. Limiting the size of data to be parsed is recommended.*
 - `tls_cert`, `tls_key`: Certificate and private key for TLS. The certificate must be in PEM format. Enabled TLS is indicated by a log message on server startup. Clients must also enable TLS to be able to connect.
 
 ## TLS

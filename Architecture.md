@@ -1,4 +1,4 @@
-The diagram below illustrates how the components interact. Each component is implemented in a separate module.
+The diagram below illustrates how the components interact. Each component is implemented as a separate module.
 
 ![Server and framework architecture](images/architecture.svg)
 
